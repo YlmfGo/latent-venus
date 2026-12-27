@@ -1,24 +1,26 @@
 # 03_osd_firmware_pack — S9 通用 5 栏多语言 OSD 固件包 / Universal 5-Tab Multi-Language OSD Pack
 
-[中文](#中文) · [English](#english) · [稳定版公测 1.0 发布说明 (CN/EN)](RELEASE_NOTES_STABLE_1.0_BETA.md)
+[中文](#中文) · [English](#english) · [v1.0.1 发布说明 (CN/EN)](RELEASE_NOTES_1.0.1.md)
 
-![Latent Venus 稳定版公测 1.0 宣传图](previews/promo_stable10_beta_zh_16x9.png)
+![Latent Venus 宣传图](previews/promo_stable10_beta_zh_16x9.png)
 
 ## 中文
 
-> **最新双语言包：稳定版公测 1.0 — `STABLE_1.0_BETA_CN`（中文）/ `STABLE_1.0_BETA_EN`（纯英文 ASCII）**  
-> 同一套 **22 档 `S9MOD.PKG`**（**21 个菜单可见项**：16 个按分辨率降序排列的视频档 + 5 个独立画质解锁档，隐藏兼容槽 `S12`）、5 栏菜单（含独立「陀螺仪」Tab，PR #5 v1.7 默认 `MODE=OFF`）、完整 `RC37 → RC39 → TEST1–5 → RC51–52` 全部修复，以及 **4 档独立 HFR 100/120p 实拍档位**。  
+> **最新双语言包：`v1.0.1` — `S9_0210_1.0.1_CN.zip`（中文）/ `S9_0210_1.0.1_EN.zip`（纯英文 ASCII）**  
+> 同一套 **22 档 `S9MOD.PKG`**（**21 个菜单可见项**：16 个按分辨率降序排列的视频档 + 5 个独立画质解锁档，隐藏兼容槽 `S12`）、5 栏菜单（含独立「陀螺仪」Tab，PR #5 v1.7 默认 `MODE=OFF`）、**4 档独立 HFR 100/120p**、低帧几何修复、**唤醒野指针与开机继承修复、NTSC 高帧载体 `0x0177` 对齐**，以及默认关闭的可开关 **`S9LOG.BIN`** 二进制环形日志。  
 > 解压**任一**语言包内全部 **6 个文件**到 SD 卡根目录即可。切勿混拷不同语言包或与旧版 / 独立 `prores_alli` / `sd_playback_fix` / `gyro_ibis_logger/S9AUTO.BIN` 混用。
 
 ### 版本选择表
 
 | 语言 / 版本 | 压缩包 | 大小 | `S9CORE.BIN` | 状态 |
 | --- | --- | ---: | ---: | --- |
-| **中文界面 · 最新（稳定版公测 1.0）** | [S9_0210_STABLE_1.0_BETA_CN.zip](S9_0210_STABLE_1.0_BETA_CN.zip) | `51,024 B` | `54,760 B`（软余量 `1,560 B`） | Unicorn 9/9 + Hesperus 12 状态 PASS；公测征集实拍 |
-| **English UI · Latest (STABLE 1.0 Public Beta)** | [S9_0210_STABLE_1.0_BETA_EN.zip](S9_0210_STABLE_1.0_BETA_EN.zip) | `51,258 B` | `54,788 B`（软余量 `1,532 B`） | 纯 ASCII；Unicorn 9/9 + Hesperus PASS；公测征集实拍 |
-| **上一版回退（`B_RC37` / `B_RC37_EN`，18 档）** | [CN](S9_0210_B_RC37.zip) / [EN](S9_0210_B_RC37_EN.zip) | `47 KB` | `53.2 KB` | 不含 RC38–RC39、TEST5 低帧修复、四档独立 HFR 与分辨率排序 |
+| **中文界面 · 最新（`v1.0.1`）** | [S9_0210_1.0.1_CN.zip](S9_0210_1.0.1_CN.zip) | `52,441 B` | `57,124 B`（软余量 `1,244 B`） | 确定性构建 + 全套 Unicorn 回归 PASS |
+| **English UI · Latest (`v1.0.1`)** | [S9_0210_1.0.1_EN.zip](S9_0210_1.0.1_EN.zip) | `52,657 B` | `57,156 B`（软余量 `1,212 B`） | 纯 ASCII；确定性构建 + Unicorn 回归 PASS |
+| **日志解码工具** | [decode_s9log.py](decode_s9log.py) | `4,840 B` | — | 解码 `A:\S9LOG.BIN`（兼容 TEST8–v1.0.1） |
+| **上一版归档（`v1.0-beta`）** | [CN](S9_0210_STABLE_1.0_BETA_CN.zip) / [EN](S9_0210_STABLE_1.0_BETA_EN.zip) | `51 KB` | `54.8 KB` | 不含 `v1.0.1` 唤醒/继承/NTSC 高帧修复与 SD 日志 |
+| **历史回退（`B_RC37` / `B_RC37_EN`，18 档）** | [CN](S9_0210_B_RC37.zip) / [EN](S9_0210_B_RC37_EN.zip) | `47 KB` | `53.2 KB` | 不含 RC38–RC39、低帧修复与四档独立 HFR |
 | **历史回退（`B_RC31` / `B_RC31_EN`，15 档）** | [CN](S9_0210_B_RC31.zip) / [EN](S9_0210_B_RC31_EN.zip) | `36 KB` | `49.5 KB` | 历史包（不含 6:5 满高模式与陀螺仪 Tab） |
-| **历史基线（2026-12-16 中文版）** | [S9MOD_OSD_最新固件包.zip](S9MOD_OSD_最新固件包.zip) | `135,748 B` | `43,588 B` | 原档保留 |
+| **历史基线（2026-12-16 中文版）** | [S9MOD_OSD_最新固件包.zip](S9MOD_OSD_最新固件包.zip) | `135,748 B` | `43,588 B` | 早期原档保留 |
 
 ### 分辨率排序菜单（16 个可见视频项 + 还原项，3 页）
 
@@ -29,7 +31,7 @@
 ### 部署步骤（6 文件）
 
 1. 确认相机为 **FW 0210** 且已刷入 **State 8** 底座。
-2. 解压 `S9_0210_STABLE_1.0_BETA_CN.zip`（中文）或 `S9_0210_STABLE_1.0_BETA_EN.zip`（英文），将全部 **6 个文件**复制到 SD 卡根目录：
+2. 解压 `S9_0210_1.0.1_CN.zip`（中文）或 `S9_0210_1.0.1_EN.zip`（英文），将全部 **6 个文件**复制到 SD 卡根目录：
    - `S9AUTO.BIN`、`S9CORE.BIN`、`S9MOD.PKG`、`S9MOD.CFG`、`S9GYRO.DAT`、`S9GYRO.CFG`（默认 `MODE=OFF\r\n`）。
 3. 关机后**拆电池静置 30 秒**，装回电池正常开机。
 4. 默认同时按 **`BACK + Q`** 唤醒（`扩展设置 → 唤醒按键` 可选 `BACK+Q` / `单按Q` / `2xBACK` / `2xQ`）。
@@ -38,9 +40,9 @@
 
 ### 完整更新日志与校验值
 
-- **`RC37 → 稳定版公测 1.0` 发布说明**：[RELEASE_NOTES_STABLE_1.0_BETA.md](RELEASE_NOTES_STABLE_1.0_BETA.md)
-- **SHA-256 清单**：[S9_0210_STABLE_1.0_BETA_CN.json](S9_0210_STABLE_1.0_BETA_CN.json)（CN） · [S9_0210_STABLE_1.0_BETA_EN.json](S9_0210_STABLE_1.0_BETA_EN.json)（EN）
-- **历史发布说明**：[RELEASE_NOTES_B_RC37.md](RELEASE_NOTES_B_RC37.md)
+- **`v1.0.1` 发布说明**：[RELEASE_NOTES_1.0.1.md](RELEASE_NOTES_1.0.1.md)（`v1.0-beta → v1.0.1` 修复与校验）
+- **SHA-256 清单**：[S9_0210_1.0.1_CN.json](S9_0210_1.0.1_CN.json)（CN） · [S9_0210_1.0.1_EN.json](S9_0210_1.0.1_EN.json)（EN）
+- **历史发布说明**：[RELEASE_NOTES_STABLE_1.0_BETA.md](RELEASE_NOTES_STABLE_1.0_BETA.md) · [RELEASE_NOTES_B_RC37.md](RELEASE_NOTES_B_RC37.md)
 
 ![稳定版公测 1.0 中文菜单第 2/3 页](previews/STABLE_1.0_BETA_CN_page2.png)
 ![稳定版公测 1.0 中文菜单第 3/3 页](previews/STABLE_1.0_BETA_CN_page3.png)
@@ -49,16 +51,17 @@
 
 ## English
 
-> **Latest Dual-Language Release: STABLE 1.0 Public Beta (`STABLE_1.0_BETA_EN` pure-ASCII English & `STABLE_1.0_BETA_CN` Chinese)** — 22 PKG profiles (**21 visible menu items**: 16 resolution-sorted video modes incl. **4 independent HFR 100/120p modes** + 5 quality unlocks; duplicate `S12` hidden), **5 tabs** (dedicated `GYRO` tab with PR #5 v1.7, default `MODE=OFF`), hardware Plane `0x15` translucent Alpha themes, `RC38`/`RC39` wake self-heal & `3.81×` faster OSD, and `TEST5` low-fps `calc_crop_wh` 16:9 crop fix.
+> **Latest Dual-Language Release: `v1.0.1` (`S9_0210_1.0.1_EN.zip` pure-ASCII English & `S9_0210_1.0.1_CN.zip` Chinese)** — 22 PKG profiles (**21 visible menu items**: 16 resolution-sorted video modes incl. **4 independent HFR 100/120p modes** + 5 quality unlocks; duplicate `S12` hidden), **5 tabs** (dedicated `GYRO` tab with PR #5 v1.7, default `MODE=OFF`), `v1.0.1` wake wild-pointer (`x8→x28`) & boot-inheritance fixes, NTSC HFR carrier alignment (`0x00FB→0x0177`), and toggleable `S9LOG.BIN` binary ring logger.
 
-- **Latest English UI**: [S9_0210_STABLE_1.0_BETA_EN.zip](S9_0210_STABLE_1.0_BETA_EN.zip) (`51,258 B`, SHA-256 `0b3e67b369ba8bd2a39bfe13cf09282fee68c246e2040c7d0b32fc30c6c62db6`)
-- **Latest Chinese UI**: [S9_0210_STABLE_1.0_BETA_CN.zip](S9_0210_STABLE_1.0_BETA_CN.zip) (`51,024 B`, SHA-256 `91f5ffd0013abd2a6efd888b35d7de7058f0bdfcd40f717f49edbee5071b0b59`)
-- **Full `RC37 → STABLE 1.0 Public Beta` notes & checksums**: [RELEASE_NOTES_STABLE_1.0_BETA.md](RELEASE_NOTES_STABLE_1.0_BETA.md)
-- **Previous fallbacks**: [B_RC37_EN](S9_0210_B_RC37_EN.zip) / [B_RC37](S9_0210_B_RC37.zip) (18 profiles) · [B_RC31_EN](S9_0210_B_RC31_EN.zip) / [B_RC31](S9_0210_B_RC31.zip) (15 profiles)
+- **Latest English UI**: [S9_0210_1.0.1_EN.zip](S9_0210_1.0.1_EN.zip) (`52,657 B`, SHA-256 `134cc79f4eadab6f25e83efbed5c098329afd5abe8596924421cfb87dc328cba`)
+- **Latest Chinese UI**: [S9_0210_1.0.1_CN.zip](S9_0210_1.0.1_CN.zip) (`52,441 B`, SHA-256 `1fe95db6af3b2790fc90c8aa51124df11c293b9b720d4541c41616d28dec85b2`)
+- **Log Decoder**: [decode_s9log.py](decode_s9log.py) (`python -X utf8 decode_s9log.py S9LOG.BIN`)
+- **Release notes & checksums**: [RELEASE_NOTES_1.0.1.md](RELEASE_NOTES_1.0.1.md) · [v1.0-beta archive](RELEASE_NOTES_STABLE_1.0_BETA.md)
+- **Previous fallbacks**: [v1.0-beta EN](S9_0210_STABLE_1.0_BETA_EN.zip) / [CN](S9_0210_STABLE_1.0_BETA_CN.zip) · [B_RC37_EN](S9_0210_B_RC37_EN.zip) / [B_RC37](S9_0210_B_RC37.zip)
 
 ### Deployment (6 Files)
 1. Ensure the camera runs **FW 0210** with the **State 8** base installed.
-2. Extract **one** archive (`S9_0210_STABLE_1.0_BETA_EN.zip` or `S9_0210_STABLE_1.0_BETA_CN.zip`) and copy all **6 files** (`S9AUTO.BIN`, `S9CORE.BIN`, `S9MOD.PKG`, `S9MOD.CFG`, `S9GYRO.DAT`, `S9GYRO.CFG`) to the SD card root.
+2. Extract **one** archive (`S9_0210_1.0.1_EN.zip` or `S9_0210_1.0.1_CN.zip`) and copy all **6 files** (`S9AUTO.BIN`, `S9CORE.BIN`, `S9MOD.PKG`, `S9MOD.CFG`, `S9GYRO.DAT`, `S9GYRO.CFG`) to the SD card root.
 3. Never mix language packs or combine with older versions or standalone `S9AUTO.BIN` packs.
 4. Power off, **remove the battery for 30 seconds**, reinstall, and boot normally.
 5. Default wake: **`BACK + Q`** (`SETUP → WAKE KEY` supports `BACK+Q` / `Q` / `2xBACK` / `2xQ`).

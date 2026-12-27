@@ -1,25 +1,30 @@
 # Latent Venus — LUMIX DC-S9 (FW 0210) · State 8 Base + SD Autostart Packs + Universal Multi-Language OSD Menu
 
-[中文总览 (README.md)](README.md) · **English Edition** · [v1.0.1 Release Notes (CN/EN)](03_osd_firmware_pack/RELEASE_NOTES_1.0.1.md)
+[中文总览 (README.md)](README.md) · **English Edition** · [v1.0.3 Release Notes (CN/EN)](03_osd_firmware_pack/RELEASE_NOTES_1.0.3.md)
 
 ![Latent Venus Banner](03_osd_firmware_pack/previews/promo_stable10_beta_zh_16x9.png)
 
 > **Latent Venus** is a LUMIX DC-S9 (FW 0210) / Venus Engine firmware research project. The name comes from the photographic **latent image** — capabilities already present inside the camera, waiting to be developed.
 
-> **Sibling project**: [lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) focuses on **100% RAM-only runtime firmware modulation** (ProRes / All-Intra unlocks, true 0% noise reduction and sharpening, custom sensor readout modes). **latent-venus** provides the **persistent State 8 flash base**, **standalone SD-card autostart packs**, and the **universal 5-tab multi-language extended OSD firmware pack** (**Latest: `v1.0.1` — `S9_0210_1.0.1_EN.zip` / `S9_0210_1.0.1_CN.zip`**).
+> **Sibling project**: [lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) focuses on **100% RAM-only runtime firmware modulation** (ProRes / All-Intra unlocks, true 0% noise reduction and sharpening, custom sensor readout modes). **latent-venus** provides the **persistent State 8 flash base**, **standalone SD-card autostart packs**, and the **universal 5-tab multi-language extended OSD firmware pack** (**Latest: `v1.0.3` — `S9_0210_1.0.3_EN.zip` / `S9_0210_1.0.3_CN.zip`**).
 
 > ⚠️ **Important: requires a full-featured Type-C or USB 3.0 port and a data cable; otherwise flashing will fail.**
 
-## Latest Release: `v1.0.1` (`EN` & `CN`) — 21 Visible (22 PKG) · 5 Tabs
+## Latest Release: `v1.0.3` (`EN` & `CN`) — 22 Visible (23 PKG) · 5 Tabs
 
 | Edition | Archive | `S9CORE.BIN` | Zip SHA-256 |
 | --- | --- | ---: | --- |
-| **English UI · Latest (`v1.0.1`)** | [`03_osd_firmware_pack/S9_0210_1.0.1_EN.zip`](03_osd_firmware_pack/S9_0210_1.0.1_EN.zip) (`52,657 B`) | `57,156 B` (`1,212 B` soft free) | `134cc79f4eadab6f25e83efbed5c098329afd5abe8596924421cfb87dc328cba` |
-| **Chinese UI · Latest (`v1.0.1`)** | [`03_osd_firmware_pack/S9_0210_1.0.1_CN.zip`](03_osd_firmware_pack/S9_0210_1.0.1_CN.zip) (`52,441 B`) | `57,124 B` (`1,244 B` soft free) | `1fe95db6af3b2790fc90c8aa51124df11c293b9b720d4541c41616d28dec85b2` |
-| **Previous Archive (`v1.0-beta`)** | [`EN`](03_osd_firmware_pack/S9_0210_STABLE_1.0_BETA_EN.zip) / [`CN`](03_osd_firmware_pack/S9_0210_STABLE_1.0_BETA_CN.zip) | `54.8 KB` | Excludes v1.0.1 wake/boot/NTSC HFR fixes & SD logger |
+| **English UI · Latest (`v1.0.3`)** | [`03_osd_firmware_pack/S9_0210_1.0.3_EN.zip`](03_osd_firmware_pack/S9_0210_1.0.3_EN.zip) (`52,971 B`) | `57,444 B` (`924 B` soft free) | `df5d3923f3e48e8fe8e3c732a84fac29fb36ebef9713cb297fe38b0004c1cd3b` |
+| **Chinese UI · Latest (`v1.0.3`)** | [`03_osd_firmware_pack/S9_0210_1.0.3_CN.zip`](03_osd_firmware_pack/S9_0210_1.0.3_CN.zip) (`52,739 B`) | `57,404 B` (`964 B` soft free) | `dea31cf120c568e75f4d538ef6506d4d350fabdf3ec338c3b1c8fec30858c0c9` |
+| **Previous Archive (`v1.0.1`)** | [`EN`](03_osd_firmware_pack/S9_0210_1.0.1_EN.zip) / [`CN`](03_osd_firmware_pack/S9_0210_1.0.1_CN.zip) | `57.1 KB` | Excludes UHS-I SDR104 & `1/16000s` photo shutter |
 | **Android Base Flasher App (`v2.2.1`, Bilingual CN/EN)** | [`05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) (`117,967 B`) | Embedded `lv-plan/1` + 17 sectors | `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5` |
 
-### What Changed (`v1.0-beta → v1.0.1`)
+### What Changed (`v1.0.1 → v1.0.3`)
+- **Photo electronic shutter `1/16000s` (`0x011C SS16K`, 17-site root-cause fix)**: Added standalone toggle on `QUALITY` row 6. Expands the 4 BetterS9 getter stubs to **17 verified P06 sites** including `UpdateTVLimit@0x11C8D1C20` (`0x11C8D1C78/CC0`) which actually writes photo cap global `0x10FA773B4`, plus `GetMaxTV_clamp`, AE solver, and TV range helpers. Verified `M 8000 → M 16000` in Hesperus v0.8.1 (real-camera capture `PENDING_CAPTURE`; switch mode dial or reboot after enabling).
+- **UHS-I SDR104 enabled by default (`v1.0.2+`)**: Integrated into `S9CORE.BIN`'s SDFIX path with dual signature preflight (`dfs 0x421598` / `0x4276D0`). Hesperus returned `sdfix_done=1, sdfix_flags=0x103`.
+- **Menu & font cleanup**: `PROFILES` updated `21 → 22` (16 visible video + 6 unlocks; 23 PKG payloads incl. hidden `S12`), title `S9 1.0.3`, CN 0 missing glyphs, EN pure ASCII.
+
+### Included from `v1.0-beta → v1.0.1`
 - **Power-save wake fix & wild-pointer bug fix**: Fixed `str w10, [x8, #0x3EC]` → `[x28, #0x3EC]` in `__hw_osd_display_gate`, fixed inverted `__hm_req_open` error unwinding, added 16-retry transient hook tolerance, and aligned `2xBACK`/`2xQ` watchdog state.
 - **Cold/warm-boot mode inheritance**: Extended sync SD retry to `96 ms` + background retry (`32×96 ms`), queued warm-RAM fallback replay, enabled Live-View-safe warm carrier sync, and protected `M3_CARRIER_TARGET` during boot replay.
 - **NTSC HFR carrier alignment (+ PAL audit)**: Aligned `0x0118 HFR_OG` and `0x011B HFR_65` NTSC carriers from `0x00FB` (FHD 100p) to **`0x0177` (FHD 119.88p)**; allowed both `0x00FB`/`0x0177` in `__carrier_set_qual_hook` for `0x0118..0x011B` while blocking 24–60p carriers. Full PAL audit confirmed all 17 modes and `CARRIER_BOUNCE_PAL` align with 50Hz.
@@ -32,9 +37,9 @@
 - **`TEST5`**: Fixed real-camera low-fps 16:9 stretch/squeeze bug (`P1058165.MOV` vs `P1058166.MOV` measured `ay/ax = 1.1812` vs `1.1877`) by NOPing **`0x11CBEA9C0`** (`b.ne → nop`, `FLAG_CODE`) in `calc_crop_wh@0x11CBE9F20` across all 6 UHD profiles; cleanly restores stock `6000×3368` on exit.
 - **`RC51–RC52 → Public Beta 1.0`**: Added **4 independent HFR 100/120p modes** (`0x0118 HFR_OG`, `0x0119 HFR_CS`, `0x011A HFR_US`, `0x011B HFR_65`, IPC 834 `0x10AD/0x10AE` swap eliminating artifacts, donor carriers `251/251/251` & `375/251/251`), `__carrier_set_qual_hook` HFR isolation, `24Hz` refusal (`ST_M3_PRECHECK`, 0 writes), **resolution-sorted 3-page video menu** (`16` visible video paired regular-before-HFR + `5` unlocks = **`21` selectable items**), and kept stable refresh logic.
 
-### Quick Start (`v1.0.1`)
+### Quick Start (`v1.0.3`)
 1. Ensure the camera runs **FW 0210** with the **State 8** base installed (`01_state8_base/` on PC, or [`05_android_base_flasher/`](05_android_base_flasher/README.md) on Android via USB OTG).
-2. Extract **one** archive: `S9_0210_1.0.1_EN.zip` (English) **or** `S9_0210_1.0.1_CN.zip` (Chinese).
+2. Extract **one** archive: `S9_0210_1.0.3_EN.zip` (English) **or** `S9_0210_1.0.3_CN.zip` (Chinese).
 3. Copy all **6 files** (`S9AUTO.BIN`, `S9CORE.BIN`, `S9MOD.PKG`, `S9MOD.CFG`, `S9GYRO.DAT`, `S9GYRO.CFG`) to the SD card root. Never mix with older versions or standalone `S9AUTO.BIN` packs.
 4. Power off, **remove the battery for 30 seconds**, reinstall, and boot normally.
 5. Default wake: **`BACK + Q`** (`SETUP → WAKE KEY` supports `BACK+Q` / `Q` / `2xBACK` / `2xQ`).
@@ -47,12 +52,12 @@
 | `02_sd_autostart_packs/prores_alli/` | Two-file SD autostart pack (ProRes & 43 All-Intra modes) | Offline 11/11 rehearsal |
 | `02_sd_autostart_packs/sd_playback_fix/` | Single-file SD autostart pack fixing V60/UHS-II playback stalls (`@JimiZhou`, PR #2) | **Real-device verified 2026-12-20** |
 | `02_sd_autostart_packs/gyro_ibis_logger/` | Standalone gyro + IBIS logger v1.7 (`@yshui1`, PR #5, MIT) | Camera-tested; co-packaged default `OFF` |
-| `03_osd_firmware_pack/` | Universal 5-tab multi-language OSD (**`v1.0.1`**, 21 visible / 22 PKG, incl. 4 HFR, low-fps/wake/boot/NTSC fixes & SD log) | **CN/EN deterministic builds + full Unicorn suites PASS** |
+| `03_osd_firmware_pack/` | Universal 5-tab multi-language OSD (**`v1.0.3`**, 22 visible / 23 PKG, incl. 4 HFR, low-fps/wake/boot/NTSC fixes, SDR104, 17-site `1/16000s` & SD log) | **CN/EN 36/36 + Hesperus `M 16000` PASS** (`PENDING_CAPTURE`) |
 | `04_osd_developer_docs/` | 12 mirrored upstream manuals (2026-12-16 baseline) | Reference mirror |
 | `05_android_base_flasher/` | Standalone Android USB OTG base flasher & RAM `0x9340` serial switch (`v2.2.1`) | Offline verified; real-phone OTG ongoing |
 
 ### Contributors & Acknowledgements
-- **`@yshui1`** (`PR #5`, `gyro_ibis_logger` v1.7, MIT) · **`@blink1xxxx1`** (`lumix-s9-mod` PR #4, true 14-bit RAW photo `S18`) · **`@JimiZhou`** (`PR #2`, `sd_playback_fix`, merged by `@scope-mobile`) · **`hesperus-emulator`** (`v0.8.1`, `GPL-3.0-or-later`) · **`@wlxz-v`** (maintainer).
+- **`@yshui1`** (`PR #5`, `gyro_ibis_logger` v1.7, MIT) · **`@blink1xxxx1`** (`lumix-s9-mod` PR #4, true 14-bit RAW photo `S18`) · **`@JimiZhou`** (`PR #2`, `sd_playback_fix`, merged by `@scope-mobile`) · **BetterS9 `fw_0210.h`** (4 original `1/16000s` getter stub refs; expanded to 17 sites in `v1.0.3`) · **`hesperus-emulator`** (`v0.8.1`, `GPL-3.0-or-later`) · **`@wlxz-v`** (maintainer).
 
 ### Portability
 Zero absolute paths are used anywhere in this repository. All links and commands are relative to the repository root.

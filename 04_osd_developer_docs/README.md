@@ -2,7 +2,7 @@
 
 本目录同步收录 `lumix-s9-end` 工程 **2026-12-16** 维护基线的 **12 份文档**：4 份中英双语核心 OSD 开发者手册 / 验证 SOP，以及其中直接引用的 8 份上游关联手册。所有文件均为上游原档逐字节拷贝，未改动正文。
 
-> **基线提示**：本目录文档反映的是 2026-12-16 的上游基线（当时为中文 OSD、`S9MOD.TXT`、17 档目录）。当前最新 **`v1.0.1`（`S9_0210_1.0.1_CN.zip` / `S9_0210_1.0.1_EN.zip`，中英双包、`S9MOD.CFG`、22 档载荷 / 21 项菜单按分辨率排序、含 4 档独立 HFR 100/120p、低帧/唤醒/继承/NTSC 高帧修复、可开关 SD 日志、PR #5 陀螺仪共存默认关）** 请参阅 [../03_osd_firmware_pack/README.md](../03_osd_firmware_pack/README.md)。
+> **基线提示**：本目录文档反映的是 2026-12-16 的上游基线（当时为中文 OSD、`S9MOD.TXT`、17 档目录）。当前最新 **`v1.0.3`（`S9_0210_1.0.3_CN.zip` / `S9_0210_1.0.3_EN.zip`，中英双包、`S9MOD.CFG`、23 档载荷 / 22 项菜单按分辨率排序、含 4 档独立 HFR 100/120p、低帧/唤醒/继承/NTSC 修复、UHS-I SDR104 默认开启、17 点位拍照 `1/16000s`、可开关 SD 日志、PR #5 陀螺仪共存默认关）** 请参阅 [../03_osd_firmware_pack/README.md](../03_osd_firmware_pack/README.md)。
 
 ## 核心文档（中英双语）
 
@@ -43,7 +43,7 @@
 
 This directory mirrors **12 documents** from the **lumix-s9-end** project at its **2026-12-16** maintenance baseline: four core bilingual OSD developer manuals / verification SOPs, plus the eight upstream reference manuals they cite directly. Every file is a byte-identical copy of the upstream original; the document bodies are unmodified.
 
-> **Baseline note**: these documents capture the 2026-12-16 upstream baseline (Chinese-only OSD, `S9MOD.TXT`, 17-entry catalog). For the latest **`v1.0.1` (`S9_0210_1.0.1_EN.zip` / `S9_0210_1.0.1_CN.zip`, pure-ASCII EN & CN packs, `S9MOD.CFG`, resolution-sorted 21 visible / 22 PKG profiles incl. 4 independent HFR 100/120p modes, low-fps/wake/boot/NTSC HFR fixes, toggleable `S9LOG.BIN` logger, PR #5 gyro coexistence default OFF)**, see [../03_osd_firmware_pack/README.md](../03_osd_firmware_pack/README.md).
+> **Baseline note**: these documents capture the 2026-12-16 upstream baseline (Chinese-only OSD, `S9MOD.TXT`, 17-entry catalog). For the latest **`v1.0.3` (`S9_0210_1.0.3_EN.zip` / `S9_0210_1.0.3_CN.zip`, pure-ASCII EN & CN packs, `S9MOD.CFG`, resolution-sorted 22 visible / 23 PKG profiles incl. 4 independent HFR 100/120p modes, low-fps/wake/boot/NTSC HFR fixes, UHS-I SDR104 default ON, 17-site photo `1/16000s`, toggleable `S9LOG.BIN` logger, PR #5 gyro coexistence default OFF)**, see [../03_osd_firmware_pack/README.md](../03_osd_firmware_pack/README.md).
 
 ### Core documents (bilingual)
 

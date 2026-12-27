@@ -18,6 +18,7 @@ EVENT_NAMES = {
     0x01: "BOOT",
     0x02: "PERSIST_STATUS",
     0x05: "SD_BG_OK",
+    0x06: "FONT_RETRY",
     0x10: "REPLAY_WARM_OK",
     0x11: "REPLAY_BUSY",
     0x12: "REPLAY_24HZ_DROP",
@@ -33,6 +34,8 @@ EVENT_NAMES = {
     0x28: "WAKE_REQ_WD",
     0x29: "HOOK_ALIVE",
     0x2A: "WAKE_GATE_SAMPLE",
+    0x2B: "WAKE_GATE_CHG",
+    0x2C: "WAKE_PLANE_ACT",
     0x30: "SWITCH",
     0x31: "SWITCH_OK",
     0x40: "REC_EDGE",
@@ -66,6 +69,8 @@ def fmt_detail(ev: int, arg0: int, arg1: int) -> str:
         return f"cfg_mode=0x{arg0:04X} cfg_src={src} sd_retry={sdr} ext=0x{ext:04X}"
     if ev == 0x05:
         return f"cfg_mode=0x{arg0:04X} wake={lo} ext=0x{hi:04X}"
+    if ev == 0x06:
+        return f"font_status={arg0} retries={lo} glyphs={hi}"
     if ev == 0x10:
         return f"active=0x{arg0:04X} C5928=0x{lo:04X} target=0x{hi:04X}"
     if ev == 0x11:
@@ -107,6 +112,13 @@ def fmt_detail(ev: int, arg0: int, arg1: int) -> str:
         u1c = (arg1 >> 16) & 0xFF
         mb = (arg1 >> 24) & 1
         return f"diag={dg} plane_last={pl} ui0={u0} ui10={u10} ui1c={u1c} mode_busy={mb}"
+    if ev == 0x2B:
+        dg = arg0 & 0xFF
+        pl = (arg0 >> 8) & 0xFF
+        return f"diag={dg} plane_last={pl} wait_ticks={lo} plane_sent={hi}"
+    if ev == 0x2C:
+        act = "OSD_REFRESH" if arg0 == 1 else ("P06_PLANE_END" if arg0 == 2 else str(arg0))
+        return f"act={act} wait_ticks={lo} sent_at={hi}"
     if ev == 0x30:
         return f"active=0x{arg0:04X} ret=0x{lo:04X} target=0x{hi:04X}"
     if ev == 0x31:

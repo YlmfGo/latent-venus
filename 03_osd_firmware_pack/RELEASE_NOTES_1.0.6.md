@@ -51,6 +51,12 @@
 
 包含 `S9F1` 外置字库（释放 `19.1 KiB`）、`~84ms` 唤醒 `10×` 提速、UHS-I SDR104 默认开启、17 点位拍照电子快门 `1/16000s`（`0x011C`）、分辨率降序 3 页视频菜单、`S9LOG.BIN` 可开关日志与 PR #5 陀螺仪共存（默认 `OFF`）。
 
+### 6. 使用须知（关机后无法唤醒的恢复方法）
+
+- **可能原因**：理论上可能是相机原厂某项设置抢占了扩展菜单的唤醒入口，目前暂未定位具体是哪一项设置引发冲突。
+- **最稳定的恢复步骤**：① 相机**恢复默认出厂设置** → ② 关机、**断开数据线、拔出内存卡、扣下电池**（静置约 30 秒）→ ③ 装回电池**无卡开机一次** → ④ 关机重新插卡，切至**视频 M 档**开机即可正常唤醒。
+- **欢迎反馈**：如果你确认了具体是哪一项原厂设置/模式导致关机后无法唤醒，欢迎提交 Issue 告知。
+
 ---
 
 ## English
@@ -88,3 +94,12 @@
 
 ### 4. Offline Regression Suites
 CN & EN **50/50 PASS** each (0 EEPROM writes): `verify_test6.py` (9/9), `verify_test7_fixes.py` (9/9), `verify_test8_log.py` (8/8), `verify_test9_wake.py` (6/6), `test_sd.py` (4/4), `test_ext_font.py` (7/7), `test_v105_wake.py` (7/7).
+
+### 5. Usage Notice (Menu Wake Recovery After Power Cycle)
+If the menu fails to wake after a power cycle, a stock camera setting may be intercepting the wake trigger (exact setting not yet identified). Most reliable recovery:
+1. **Reset the camera to factory default settings**.
+2. Power off, **disconnect USB**, **remove the SD card**, and **remove the battery** (~30 seconds).
+3. Reinsert the battery and **boot once without the SD card**.
+4. Power off, reinsert the SD card, switch to **Video M mode**, and power on.
+
+If you identify which exact stock setting or mode triggers this issue, please open an Issue to report it.

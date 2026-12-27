@@ -53,6 +53,16 @@
 5. Default wake: **`BACK + Q`** (`SETUP → WAKE KEY` supports `BACK+Q` / `Q` / `2xBACK` / `2xQ`).
 6. **Rollback**: delete the 7 SD-card files → pull the battery for 30 seconds → boot normally.
 
+### Usage Notice: Recovering If the Menu Fails to Wake After Power Cycle
+
+- **Likely cause**: A stock camera setting may be taking priority over / intercepting the OSD menu wake trigger. The exact conflicting setting has not yet been identified.
+- **Most reliable recovery steps**:
+  1. **Reset the camera to factory default settings** in the stock menu;
+  2. Power off, **disconnect the USB cable**, **remove the SD card**, and **remove the battery** (wait ~30 seconds for full discharge);
+  3. Reinsert the battery and **boot once without the SD card**;
+  4. Power off, reinsert the SD card, switch the mode dial to **Video M mode**, and power on — the menu should wake normally.
+- **Feedback welcome**: If you identify the specific stock setting or mode that causes wake failure after a power cycle, please report it via an Issue.
+
 ### Components Summary
 | Directory | Purpose | Status |
 | --- | --- | --- |

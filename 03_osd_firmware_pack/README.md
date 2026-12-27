@@ -43,6 +43,16 @@
 5. **5 栏结构**：`视频模式`（16 项分辨率排序 + `恢复完全原厂`）· `画质解锁`（`S0B` / `S1` / `S18` / `ARRI LogC3 K1` / `ARRI LogC3 SOFT` / `照片快门 1/16000`）· `陀螺仪`（默认关闭，开启并选档后重启生效）· `扩展设置`（含 `SD LOG 开关`）· `系统管理`（已加载配置数 `22`）。
 6. **回滚**：删除 SD 卡根目录上述 7 个文件 → 拔电池 30 秒 → 正常开机；或整套换回 `v1.0.3` / `v1.0.1`。
 
+### 使用须知：关机后菜单无法唤醒的恢复方法
+
+- **可能原因**：理论上可能是相机原厂某项设置抢占了扩展菜单的唤醒入口，目前暂未定位具体是哪一项设置引发冲突。
+- **最稳定的恢复步骤**：
+  1. 在相机菜单中**恢复默认出厂设置**；
+  2. 关机后**断开数据线、拔出内存卡、扣下电池**（建议静置约 30 秒彻底断电）；
+  3. 装回电池，**无卡开机启动一次**；
+  4. 关机后重新插回内存卡，将模式拨盘切到**视频 M 档**再开机，即可正常唤醒。
+- **欢迎反馈**：如果你能复现并确认具体是哪一项原厂设置或模式导致关机后无法唤醒，欢迎提交 Issue 告知。
+
 ### 完整更新日志与校验值
 
 - **`v1.0.6` 发布说明**：[RELEASE_NOTES_1.0.6.md](RELEASE_NOTES_1.0.6.md)（修复 `0x0118/0x011B` NTSC 起录 + 预期 `FHD 100p` 载体说明 + 实拍校验）
@@ -71,3 +81,13 @@
 4. Power off, **remove the battery for 30 seconds**, reinstall, and boot normally.
 5. Default wake: **`BACK + Q`** (`SETUP → WAKE KEY` supports `BACK+Q` / `Q` / `2xBACK` / `2xQ`).
 6. **Rollback**: delete the 7 files from the SD card root, pull the battery for 30 seconds, and boot normally.
+
+### Usage Notice: Recovering If the Menu Fails to Wake After Power Cycle
+
+- **Likely cause**: A stock camera setting may be taking priority over / intercepting the OSD menu wake trigger; the exact conflicting setting is not yet identified.
+- **Most reliable recovery steps**:
+  1. **Reset the camera to factory default settings** in the stock menu.
+  2. Power off, **disconnect the USB cable**, **remove the SD card**, and **remove the battery** (~30 seconds for full discharge).
+  3. Reinsert the battery and **boot once without the SD card**.
+  4. Power off, reinsert the SD card, switch the mode dial to **Video M mode**, and power on to wake normally.
+- **Feedback welcome**: If you find which exact stock setting or mode triggers the wake failure, please open an Issue to report it.

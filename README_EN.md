@@ -1,83 +1,52 @@
 # Latent Venus — LUMIX DC-S9 (FW 0210) · State 8 Base + SD Autostart Packs + Universal Multi-Language OSD Menu
 
-[中文总览 (README.md)](README.md) · **English Edition** · [B_RC37 Release Notes (EN/CN)](03_osd_firmware_pack/RELEASE_NOTES_B_RC37.md)
+[中文总览 (README.md)](README.md) · **English Edition** · [STABLE 1.0 Public Beta Release Notes (CN/EN)](03_osd_firmware_pack/RELEASE_NOTES_STABLE_1.0_BETA.md)
 
-![Latent Venus B_RC37 Promo Banner](03_osd_firmware_pack/previews/promo_rc37_en_16x9.png)
+![Latent Venus STABLE 1.0 Public Beta Banner](03_osd_firmware_pack/previews/promo_stable10_beta_zh_16x9.png)
 
 > **Latent Venus** is a LUMIX DC-S9 (FW 0210) / Venus Engine firmware research project. The name comes from the photographic **latent image** — capabilities already present inside the camera, waiting to be developed.
 
-> **Sibling project**: [lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) focuses on **100% RAM-only runtime firmware modulation** (ProRes / All-Intra unlocks, true 0% noise reduction and sharpening, custom sensor readout modes). **latent-venus** provides the **persistent State 8 flash base**, **standalone SD-card autostart packs**, and the **universal 5-tab multi-language extended OSD firmware pack** (`B_RC37_EN` / `B_RC37`).
+> **Sibling project**: [lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) focuses on **100% RAM-only runtime firmware modulation** (ProRes / All-Intra unlocks, true 0% noise reduction and sharpening, custom sensor readout modes). **latent-venus** provides the **persistent State 8 flash base**, **standalone SD-card autostart packs**, and the **universal 5-tab multi-language extended OSD firmware pack** (**STABLE 1.0 Public Beta**: `STABLE_1.0_BETA_EN` / `STABLE_1.0_BETA_CN`).
 
 > ⚠️ **Important: requires a full-featured Type-C or USB 3.0 port and a data cable; otherwise flashing will fail.**
 
-## Latest Release: `B_RC37_EN` (English UI) & `B_RC37` (Chinese UI) — 18 Profiles · 5 Tabs
+## Latest Release: STABLE 1.0 Public Beta (`EN` & `CN`) — 21 Visible (22 PKG) · 5 Tabs
 
 | Edition | Archive | `S9CORE.BIN` | Zip SHA-256 |
 | --- | --- | ---: | --- |
-| **English UI · Latest (`B_RC37_EN`, 18 profiles)** | [`03_osd_firmware_pack/S9_0210_B_RC37_EN.zip`](03_osd_firmware_pack/S9_0210_B_RC37_EN.zip) | `53,204 B` (`44 B` soft / `12,332 B` hard free) | `0bd628f67b83f93e95da257a7451a352effe1155279ec5d49f80b110903e39e1` |
-| **Chinese UI · Latest (`B_RC37`, 18 profiles)** | [`03_osd_firmware_pack/S9_0210_B_RC37.zip`](03_osd_firmware_pack/S9_0210_B_RC37.zip) | `53,156 B` (`92 B` soft / `12,380 B` hard free) | `a1ea2aca74a8feedafdc21d944ac9cbaa650b8264b51367a5361c0036eeee7d0` |
-| **Previous Fallback (`B_RC31_EN` / `B_RC31`, 15 profiles)** | [`EN`](03_osd_firmware_pack/S9_0210_B_RC31_EN.zip) / [`CN`](03_osd_firmware_pack/S9_0210_B_RC31.zip) | `49.5 KB` | Excludes 6:5 modes, gyro tab & RC37 fixes |
+| **English UI · Latest (`STABLE 1.0 Public Beta`)** | [`03_osd_firmware_pack/S9_0210_STABLE_1.0_BETA_EN.zip`](03_osd_firmware_pack/S9_0210_STABLE_1.0_BETA_EN.zip) (`51,258 B`) | `54,788 B` (`1,532 B` soft free) | `0b3e67b369ba8bd2a39bfe13cf09282fee68c246e2040c7d0b32fc30c6c62db6` |
+| **Chinese UI · Latest (`STABLE 1.0 Public Beta`)** | [`03_osd_firmware_pack/S9_0210_STABLE_1.0_BETA_CN.zip`](03_osd_firmware_pack/S9_0210_STABLE_1.0_BETA_CN.zip) (`51,024 B`) | `54,760 B` (`1,560 B` soft free) | `91f5ffd0013abd2a6efd888b35d7de7058f0bdfcd40f717f49edbee5071b0b59` |
+| **Previous Fallback (`B_RC37_EN` / `B_RC37`, 18 profiles)** | [`EN`](03_osd_firmware_pack/S9_0210_B_RC37_EN.zip) / [`CN`](03_osd_firmware_pack/S9_0210_B_RC37.zip) | `53.2 KB` | Excludes RC38–39, low-fps fix & 4 HFR modes |
 | **Android Base Flasher App (`v2.2.1`, Bilingual CN/EN)** | [`05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) (`117,967 B`) | Embedded `lv-plan/1` + 17 sectors | `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5` |
 
-### New: Android Base Flasher App (`v2.2.1` · Bilingual CN/EN · Material Design 3)
+### What Changed (`RC37 → STABLE 1.0 Public Beta`)
+- **`RC38`**: Battery-pull-free soft-power-off wake recovery (3-hook `S9A2` self-heal + watchdogs + one-shot error backoff); C1/C2/C3 immunity via `SetRecQuality@0x11C8B65B0` hook + same-carrier bounce; full 16-slot `LUT_DRV_BASE` (`0x0C`) and `ISP_CROP` columns for true-crop `S4`/`S5`; hardware Plane `0x15` per-pixel Alpha translucent UI themes.
+- **`RC39`**: Strict `[0x110000000, 0x120000000)` hook bounds, symmetric `__hm_wait` self-heal, warm-reboot stale-CB guard; P05 table-driven manual fps retention, automatic `NTSC/PAL/24Hz` & `MP4 → MOV` reconfigure, atomic rollback on carrier failure; **3.81× faster OSD draw** (`__osd_fill` `5.28×`, zero pixel diff).
+- **`TEST1–TEST4`**: Rebuilt 3K/2.3K (`S6/S7/S9/S10/S22`) on the UHD 24–60p carrier family with full low-fps HEVC descriptors and `S22` 16:9→6:5 LV remap; hid duplicate `S12` (`0x010C`, kept dormant); added bit-7 force-refresh marker for manual fps changes; power-save wake button latch fix.
+- **`TEST5`**: Fixed real-camera low-fps 16:9 stretch/squeeze bug (`P1058165.MOV` vs `P1058166.MOV` measured `ay/ax = 1.1812` vs `1.1877`) by NOPing **`0x11CBEA9C0`** (`b.ne → nop`, `FLAG_CODE`) in `calc_crop_wh@0x11CBE9F20` across all 6 UHD profiles; cleanly restores stock `6000×3368` on exit.
+- **`RC51–RC52 → Public Beta 1.0`**: Added **4 independent HFR 100/120p modes** (`0x0118 HFR_OG`, `0x0119 HFR_CS`, `0x011A HFR_US`, `0x011B HFR_65`, IPC 834 `0x10AD/0x10AE` swap eliminating artifacts, donor carriers `251/251/251` & `375/251/251`), `__carrier_set_qual_hook` HFR isolation, `24Hz` refusal (`ST_M3_PRECHECK`, 0 writes), **resolution-sorted 3-page video menu** (`16` visible video paired regular-before-HFR + `5` unlocks = **`21` selectable items**), and kept stable refresh logic.
 
-- **Purpose**: Standalone Android USB OTG companion app for **LUMIX DC-S9 (FW 0210)** requiring no PC — supports **independent RAM `0x9340` serial switching** (Enable Serial `9340=1` / Disable Serial `9340=0` to restore normal USB) and **State 8 base flashing / State 0 stock restore / read-only probe & 7-sector backup** ([full guide & source](05_android_base_flasher/README.md)).
-- **Design & Localization**: Built in standard **Google Material Design 3 (Material You)** with Light & Dark themes, automatic system-locale detection (English / Chinese) plus an instant **`中 / EN`** toggle in the top app bar. Features a 3-tab layout (Connect / Base / Logs), 3-node USB mode topology, 4-step keycap guide, 9-node `State 0 → 8` live progress track, and color-coded full-screen logs.
-- **Safety & Status**: Strictly scoped to the 7 whitelisted sectors with pre-write backup, byte-for-byte read-back, and 3-block FNV verification (zero EEPROM writes). Offline APK build, signature, bilingual resources, and all 20 embedded payload SHA-256 checks pass; real-phone USB OTG compatibility testing is ongoing.
-
-- **Full `RC31 → RC37` notes**: [`03_osd_firmware_pack/RELEASE_NOTES_B_RC37.md`](03_osd_firmware_pack/RELEASE_NOTES_B_RC37.md)
-- **Verification status**: **`OFFLINE_UNIT_UNICORN: PASS`** (`test_rc33_65` 8/8, `test_rc35_gyro_ux` 4/4, `test_rc37_fixes` 4/4, `test_regsafe` 84/84, pure-ASCII EN pool guard PASS, 0 EEPROM writes) · **`HESPERUS_EMU_PASS`** (2 emulator-only snapshot shims; Tab 2 default-OFF, 5-tab English/Chinese OSD, `S21`/`S22`/`S23` & `Restore All` PASS) · **`PENDING_CAPTURE`** (real-camera verification pending; conclusions not yet independently reviewed).
-
-### What Changed (`RC31 → RC37`)
-- **`B_RC31` / `B_RC31_EN`**: fixed ARRI LogC3 turn-OFF in the OSD (`__ps_desc_match_at` allows runtime `byte +2 ∈ {1,2,4}` on 16B-aligned Photo Style descriptors).
-- **`RC31r`**: **wake stability & hook self-heal** — warm-reset stale BL auto-rewrite (`hook_on=2` with direct key-packet fallback), stops swallowing `BACK`/`Q` while OSD is open (no double-tap false triggers), immediate `WAKE_ARMED=1` on empty drain, 2-tick display commit guard, `M3_PLANE_LAST` tracking, and 4-state dirty-profile restore/reapply recovery.
-- **`B_RC33`**: added **3 experimental 6:5 full-height video modes** (`S21 4.6K 1x1 30p`, `S22 2.3K 2x2 100p PAL`, `S23 1.5K 3x3 120p`; `15 → 18` profiles) and **PR #5 `gyro_ibis_logger` v1.7 coexistence** (`SCRATCH_MODE` relocated to `0x11E5B3000..0x11E5B4000`, zero overlap with gyro `0x11E5B6000..0x11E676000`).
-- **`B_RC34`**: added a **dedicated 5th `GYRO` tab** under `QUALITY` (`VIDEO / QUALITY / GYRO / SETUP / SYSTEM`) with read-back-verified writes to `A:\S9GYRO.CFG`.
-- **`B_RC35`**: UX redesign with `MODE=OFF` early clean exit (0 hooks, 0 code loaded), `BOOT SWITCH` ON/OFF toggle preserving selected mode, live `CLIPS REC` / `LOGS WRITTEN` counters, and dead RC5 flash code removal.
-- **`B_RC36`**: anti-mismatch compatibility labels (`VIDEO (GCSV/IBIS OFF)` & `[GCSV]` / `[GCSV ONLY]` vs `GYRO (JSONL / GCSV)` — **0/13 custom video modes support native `.JSONL`**; only stock `6K 3:2 29.97/23.98p` and `4K UHD 23.98p` do).
-- **`B_RC37` / `B_RC37_EN`**:
-  - **Native downward frame-rate fix**: `0x11C973550` hook tracks read-only `*(u16*)0x10F81FBAC` (`M3_CARRIER_EE_ORIG`), disarming and falling through to stock as soon as the native Panasonic menu changes frame rate (while keeping `S21` pinned across transient `C+0x5928` writes).
-  - **Default-OFF gyro stability**: ships `S9GYRO.CFG = MODE=OFF\r\n`; single-pass CFG parser defaults missing/short/invalid/`OFF` configs to 0 `CARD_INIT`, 0 hooks, and 0 code loaded.
-  - **Pure-ASCII `B_RC37_EN` English UI pack** (0 non-ASCII bytes).
-
-![B_RC37_EN English UI Verification](03_osd_firmware_pack/previews/RC37_EN_verify.png)
-
-## Quick Start (`B_RC37_EN` / `B_RC37`)
-
+### Quick Start (`STABLE 1.0 Public Beta`)
 1. Ensure the camera runs **FW 0210** with the **State 8** base installed (`01_state8_base/` on PC, or [`05_android_base_flasher/`](05_android_base_flasher/README.md) on Android via USB OTG).
-2. Extract **one** archive: `03_osd_firmware_pack/S9_0210_B_RC37_EN.zip` (English) **or** `03_osd_firmware_pack/S9_0210_B_RC37.zip` (Chinese).
-3. Copy all **6 files** (`S9AUTO.BIN`, `S9CORE.BIN`, `S9MOD.PKG`, `S9MOD.CFG`, `S9GYRO.DAT`, `S9GYRO.CFG`) to the SD card root. Do **not** mix with standalone `prores_alli`, `sd_playback_fix/S9AUTO.BIN`, standalone `gyro_ibis_logger/S9AUTO.BIN`, or legacy `S9MOD.TXT` packs.
+2. Extract **one** archive: `S9_0210_STABLE_1.0_BETA_EN.zip` (English) **or** `S9_0210_STABLE_1.0_BETA_CN.zip` (Chinese).
+3. Copy all **6 files** (`S9AUTO.BIN`, `S9CORE.BIN`, `S9MOD.PKG`, `S9MOD.CFG`, `S9GYRO.DAT`, `S9GYRO.CFG`) to the SD card root. Never mix with older versions or standalone `S9AUTO.BIN` packs.
 4. Power off, **remove the battery for 30 seconds**, reinstall, and boot normally.
-5. **Default wake**: press **`BACK + Q`** together (also supports `Q`, `2xBACK`, `2xQ` under `SETUP → WAKE KEY`).
-   - 5 tabs: `VIDEO` (13 modes + `RESTORE ALL STOCK`) · `QUALITY` (`S0B` ProRes/All-I, `S1` Zero-NR, `S18` 14-bit RAW, `ARRI LogC3 K1`, `ARRI LogC3 SOFT`) · `GYRO` (default `OFF`, switch ON + pick mode + reboot to enable) · `SETUP` · `SYSTEM`.
-6. **Rollback**: delete the 6 SD-card files → remove the battery for 30 seconds → boot normally. To revert Flash to stock State 0, use menu `[6]` of `S9_一键刷入工具.bat`.
+5. Default wake: **`BACK + Q`** (`SETUP → WAKE KEY` supports `BACK+Q` / `Q` / `2xBACK` / `2xQ`).
+6. **Rollback**: delete the 6 SD-card files → pull the battery for 30 seconds → boot normally.
 
-## Components Summary
-
+### Components Summary
 | Directory | Purpose | Status |
 | --- | --- | --- |
-| `01_state8_base/` | Persistent State 8 flash base (one-time 8-step install, full rollback to State 0) | Offline 270/270 + 62/62; deployed on real body |
-| `02_sd_autostart_packs/prores_alli/` | Two-file SD autostart pack (`S9AUTO.BIN` + `S9PRMR.DAT`) unlocking ProRes & 43 All-Intra modes | Offline 11/11 rehearsal |
-| `02_sd_autostart_packs/sd_playback_fix/` | Single-file SD autostart pack (`S9AUTO.BIN`, `1,896 B`) fixing V60 / SanDisk 180M playback stalls (`@JimiZhou`, PR #2) | **Real-device verified 2026-12-20** |
-| `02_sd_autostart_packs/gyro_ibis_logger/` | Standalone gyro + IBIS logger pack (`S9AUTO.BIN` `1,384 B` + `S9GYRO.DAT` `33,280 B` + `S9GYRO.CFG`; `@yshui1`, PR #5) | `6K30` (1.3), `6KOG` (1.5), `6K65` (1.7) **camera-tested**; also co-packaged with `B_RC37` (default `OFF`) |
-| `03_osd_firmware_pack/` | Universal 5-tab multi-language OSD (`B_RC37_EN` / `B_RC37`, 18 profiles + gyro coexistence) + fallbacks | **Unicorn + Hesperus v0.8.1 PASS**; real-camera `PENDING_CAPTURE` |
+| `01_state8_base/` | Persistent State 8 flash base (8-step install, full rollback to State 0) | Offline 270/270 + 62/62; deployed on body |
+| `02_sd_autostart_packs/prores_alli/` | Two-file SD autostart pack (ProRes & 43 All-Intra modes) | Offline 11/11 rehearsal |
+| `02_sd_autostart_packs/sd_playback_fix/` | Single-file SD autostart pack fixing V60/UHS-II playback stalls (`@JimiZhou`, PR #2) | **Real-device verified 2026-12-20** |
+| `02_sd_autostart_packs/gyro_ibis_logger/` | Standalone gyro + IBIS logger v1.7 (`@yshui1`, PR #5, MIT) | Camera-tested; co-packaged default `OFF` |
+| `03_osd_firmware_pack/` | Universal 5-tab multi-language OSD (**STABLE 1.0 Public Beta**, 21 visible / 22 PKG) | **Unicorn 9/9 + Hesperus v0.8.1 PASS**; Public Beta field testing |
 | `04_osd_developer_docs/` | 12 mirrored upstream manuals (2026-12-16 baseline) | Reference mirror |
-| `05_android_base_flasher/` | Standalone Android USB OTG base flasher & RAM `0x9340` serial switch (`v2.2.1`, Material Design 3, Bilingual CN/EN + source) | Offline build & payload SHA-256 verified; real-phone OTG ongoing |
+| `05_android_base_flasher/` | Standalone Android USB OTG base flasher & RAM `0x9340` serial switch (`v2.2.1`) | Offline verified; real-phone OTG ongoing |
 
-## Hard Safety Boundaries
-- Never write the EEPROM forbidden range `0x10F810000..0x10F9163FF`.
-- Never overwrite the stock wrapper control block `0x11E5AAA00` or Service Mode non-zero range `0x11E5B4000..0x11E5B6000`.
-- Verify `DC-S9 / FW 0210` and all preflight fingerprints before writing; abort with zero writes on mismatch.
+### Contributors & Acknowledgements
+- **`@yshui1`** (`PR #5`, `gyro_ibis_logger` v1.7, MIT) · **`@blink1xxxx1`** (`lumix-s9-mod` PR #4, true 14-bit RAW photo `S18`) · **`@JimiZhou`** (`PR #2`, `sd_playback_fix`, merged by `@scope-mobile`) · **`hesperus-emulator`** (`v0.8.1`, `GPL-3.0-or-later`) · **`@wlxz-v`** (maintainer).
 
-## Contributors & Acknowledgements
-
-| Contributor / Project | Merged Work & Reference | Notes |
-| --- | --- | --- |
-| **`@yshui1`** | [`PR #5`](https://github.com/wlxz-v/latent-venus/pull/5) (merged at `c4a8bfa`; upstream [`lumix-s9-mod`](https://github.com/wlxz-v/lumix-s9-mod) `feat/gyro-ibis-logger` @ `c0e9943`, MIT) | Authored `02_sd_autostart_packs/gyro_ibis_logger/` v1.7 (`CHECK`/`6K30` 1.3, `6KOG` 1.5, `6K65` 1.7 camera-tested). `B_RC33–B_RC37` / `B_RC37_EN` bundle `S9GYRO.DAT` byte-exact with isolated RAM and default `MODE=OFF` |
-| **`@blink1xxxx1`** | [`lumix-s9-mod` PR #4](https://github.com/wlxz-v/lumix-s9-mod/pull/4) (head `eed6470`, split from `still_master_leica_v2_1.json`) | Authored **true 14-bit RAW photo readout** (`S14_raw14bit_photo`, 4 qwords, real-camera `PASS_SENSOR_PATH_14BIT` 2026-12-15); bundled in `S9MOD.PKG` as `S18` (`0x0112`, `QUALITY → RAW14bit`) |
-| **`@JimiZhou`** | [`PR #2`](https://github.com/wlxz-v/latent-venus/pull/2) (`5745124`, merged by **`@scope-mobile`** at `4fd6f1d`) | Authored `02_sd_autostart_packs/sd_playback_fix/` (`S9AUTO.BIN`, `1,896 B`), eliminating V60 / SanDisk 180M playback stalls and enabling boot-time UHS-II for V60 |
-| **`hesperus-emulator`** | [`hesperus-project/hesperus-emulator`](https://github.com/hesperus-project/hesperus-emulator) (`GPL-3.0-or-later`, used at `v0.8.1`) | Special thanks to `hesperus-project` for the open-source Rust LUMIX DC-S9 hardware-level emulator (3-core RTOS + 1-core Linux 4.19). Used for `sd_playback_fix` cold-boot testing and `B_RC33–B_RC37` / `B_RC37_EN` verification (including catching the `S21` transient `C+0x5928` false-disarm bug during `B_RC37` QA). This repository only cites/invokes it externally and ships none of its source or binaries |
-| **`@wlxz-v`** | Project maintainer | State 8 persistent base, `prores_alli`, `B_RC26–B_RC37` / `B_RC37_EN` (6:5 full-height modes, dedicated `GYRO` tab, `RC31r` wake self-heal, `RC37` downward-fps fix & default-OFF guard), and Android Base Flasher `v2.2.1` |
-
-## Portability
-No absolute paths are used anywhere in this repository. All links and commands are relative to the repository root.
+### Portability
+Zero absolute paths are used anywhere in this repository. All links and commands are relative to the repository root.
